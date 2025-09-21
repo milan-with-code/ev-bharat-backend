@@ -10,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+app.get("/", (req, res) => {
+  res.json({ message: "Server is running 🚀" });
+});
+
 app.post("/send-otp", async (req, res) => {
   const { phoneNumber } = req.body;
   try {
